@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses constrain n at least two. The spectral conclusion begins at n greater than k so that it concerns a sector with at least two basis states.",
+      "clause": "fixed-weight-and-family",
+      "conclusion": "The consequent must provide constants for the whole fixed family and weight, before quantifying over n and the eigenpairs.",
+      "definitions": "The family pat assigns a finite ordered list of pairs of Fin n labels to each natural number n. Its length is the gate count J_n.",
+      "dependencies": "Conjecture F1 and Definition F1 specify the connected pattern family and polynomial gate count. Eventual big O bounds admit a natural exponent and enlargement of the coefficient for finitely many n.",
+      "hypotheses": "The fixed weight is positive, and each family member with n at least two is connected and has length at most c times n to the power a.",
+      "nonvacuity": "For every n at least two a list of adjacent pairs along the path on n vertices has distinct endpoints, is connected and has length n minus one.",
+      "quantifiers": "The natural weight k and the polynomial witnesses c and a are chosen before the family and the variable qubit count n. The hypothesis holds for every n at least two.",
+      "scope_and_credit": "The original conjecture is stated by Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi in Appendix F.7, p. 42. The target fixes the positive nontrivial sectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero or n the sector has one basis element and the second eigenvalue modulus is undefined. For k greater than n the sector is empty.",
+      "clause": "weight-sector",
+      "conclusion": "The matrix rows and columns are indexed by precisely the weight-k basis and the eigenvectors have one complex coordinate for each such configuration.",
+      "definitions": "Set.powersetCard k (Fin n) is the type of finite subsets of the n labels with cardinality exactly k. Identifying a subset with its indicator word matches Eq. (2).",
+      "dependencies": "The weight-sector definition comes from §2.1, Eq. (2), p. 3. The Mathlib powersetCard subtype represents the equivalent subset basis.",
+      "hypotheses": "The conclusion is restricted to 1 ≤ k < n, so each configuration has occupied and unoccupied labels.",
+      "nonvacuity": "When 1 ≤ k < n, an occupied label may be exchanged with an unoccupied label to obtain a distinct configuration, giving at least two basis states.",
+      "quantifiers": "For each eligible n and fixed natural k, the basis ranges over all configurations of cardinality k on the n qubit labels.",
+      "scope_and_credit": "The source labels the basis by fixed-weight binary words. The subset encoding is the equivalent indexing used by the frozen Lean target and the cited team declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a configuration containing both endpoints or neither, the swap fixes the configuration and the two half entries combine into diagonal entry one.",
+      "clause": "gate-matrix",
+      "conclusion": "Each gate acts as the entrywise-squared RBS or FBS block. Its matrix is the real stochastic operator averaging identity and label exchange.",
+      "definitions": "The equivalence swapping a and b transports the k-element subset. The two indicator terms give half the identity matrix entry plus half the permutation matrix entry.",
+      "dependencies": "Equations (2) and (5) and Appendix F.3 Eq. (F.8) identify the weight basis and entrywise square. The fermionic sign disappears under squaring.",
+      "hypotheses": "The family hypothesis requires distinct endpoints for the gates. The chosen angle is π/4 in the stochastic construction of Eq. (F.8).",
+      "nonvacuity": "In the nontrivial weight sector, configurations containing exactly one of the two distinct qubit labels exist, and these form the two-element swap orbits.",
+      "quantifiers": "For each n and k and each gate with endpoint labels a and b, the matrix entry is specified for every ordered pair of basis configurations s and t.",
+      "scope_and_credit": "The source defines its squared gate matrices in Appendix F.3. The frozen target expands that definition without needing quantum amplitudes or variable gate angles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list gives the identity matrix by the empty product convention. It cannot give a connected graph on n at least two vertices.",
+      "clause": "ordered-product",
+      "conclusion": "The resulting patternMatrix is exactly the product T_J through T_1 from Eq. (F.14), acting on column vectors with the first gate applied first.",
+      "definitions": "The mapped gate list is reversed before the matrix product. Thus the first listed gate lies at the right of the resulting matrix product.",
+      "dependencies": "Appendix F.3 Eq. (F.14), p. 33, defines the stochastic matrix for the main pattern. Definition F1 uses a time-ordered gate list.",
+      "hypotheses": "Only the finite ordered gate list is needed to define the product. The later spectral bound uses its connectivity and polynomial length.",
+      "nonvacuity": "A connected pattern may contain multiple gates and repeated endpoints across the list. The construction retains their order and multiplicity.",
+      "quantifiers": "For every finite gate list, each list entry contributes one matrix factor and their original time order determines action on a column vector.",
+      "scope_and_credit": "This order convention faithfully carries the source matrix into Lean. The proof obligations apply to ordered patterns including nonsymmetric products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n at least two, an empty list or a graph with an isolated vertex fails connectedness. Repeated gates are permitted and count toward J_n.",
+      "clause": "connectivity-and-polynomial-length",
+      "conclusion": "The assumptions supply exactly the connected-family and polynomial-gate-count premises under which the uniform spectral inequality is asserted.",
+      "definitions": "SimpleGraph.fromRel has an undirected edge when either orientation of a listed pair occurs. Connected means all qubit labels belong to one connected graph.",
+      "dependencies": "Definition F1 on p. 36 describes the graph by adding arrow tips on both sides of each gate edge. Bidirectional strong connectivity equals undirected connectivity.",
+      "hypotheses": "The connectedPattern condition includes both distinct gate endpoints and graph connectivity. The second conjunct bounds the length of the entire list.",
+      "nonvacuity": "The consecutive-neighbour path pattern is connected on every n at least two and has n minus one gates, so the assumptions admit whole families.",
+      "quantifiers": "For each n at least two, every listed pair has distinct endpoints, the graph on all n labels is connected and its list length satisfies the same polynomial bound.",
+      "scope_and_credit": "Conjecture F1 invokes Definition F1 and an asymptotic polynomial length bound. The natural c,a representation is equivalent after absorbing finitely many initial gate counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-dimensional sectors are excluded because their second eigenvalue is undefined. Any finite initial n in the eligible sectors has positive gap by primitivity, allowing an eventual bound to become uniform by decreasing d.",
+      "clause": "uniform-gap-and-eigenpairs",
+      "conclusion": "The bound ‖μ‖ ≤ 1 − d/n^b for all eigenpairs in the sum-zero block is equivalent to Δ_n ≥ d/n^b. The source defines Δ_n as one minus the second-largest eigenvalue modulus.",
+      "definitions": "The real matrix is complexified entrywise, and the sum of coordinates being zero selects its invariant complement to the constants. The eigenvector equation is matrix times vector equal to μ times vector.",
+      "dependencies": "Corollary F1 and Lemma F6 on p. 37 ensure primitivity and double stochasticity. The invariant direct sum gives the constant eigenvalue 1 and all remaining eigenvalues counted with algebraic multiplicity, without requiring diagonalizability.",
+      "hypotheses": "The eigenpair is taken in a sector with n at least two and k less than n. Its vector is nonzero, has coordinate sum zero and satisfies the stated eigenvector equation.",
+      "nonvacuity": "For 1 ≤ k < n the constants form a one-dimensional invariant subspace and the complementary sum-zero block has positive finite dimension. Over the complex numbers that block has eigenvalues with nonzero eigenvectors.",
+      "quantifiers": "For each fixed positive k and eligible family, a positive real d and natural b are chosen before every n greater than k, every complex eigenvalue μ and every corresponding nonzero vector.",
+      "scope_and_credit": "Appendix F.7 Conjecture F1 and Eq. (F.76) ask for the inverse-polynomial gap in fixed-weight sectors. TrureTuring result proves the displayed sum-zero eigenpair inequality, with the spectral equivalence justified by the source properties.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a1c08b3b05ea920b3f5e1c10e5f5fdb1b897e0725cf112461e0a18242eac245",
+  "repository": "lean4human/L4H-20261209-225449-951D-MonbroussouConnectedPatternSpectralGap",
+  "reviewer_operation": "site-review-iU5f3PLTYMXy4-FmGA5SOan7DlSY0e5USS0ydvwcoeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the fixed positive weight, connected family, polynomial gate count, weight-sector indexing, single-gate construction, ordered product and every quantified spectral obligation in the frozen manuscript. The original asymptotic F.76 statement is equivalent on these nontrivial sectors since each connected pattern is primitive and doubly stochastic, so a finite exceptional initial range can be absorbed into the constants. The invariant sum-zero block captures the eigenvalues other than the simple constant eigenvalue, including algebraic multiplicities. The Lean target has the same scope and direction as the manuscript, and the cited team result is separately credited.",
+  "source_digest": "e8ac244901e6ef848ac64fddeaa66a8ef4c52f8af5367fb2d5e5b0e4cf0c26f2",
+  "target_id": "proposition"
+}
