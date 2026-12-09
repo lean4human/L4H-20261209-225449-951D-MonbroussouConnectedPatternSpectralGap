@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225449-951D-MonbroussouConnectedPatternSpectralGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive Hamming weight $k$ independently of $n$. For each $n\\ge 2$, let $p_n$ be a connected ordered RBS/FBS gate pattern on $n$ qubits of length $J_n$. Assume that $J_n\\le c n^a$ for all $n\\ge 2$ for some $c,a\\in\\mathbb N$.\n\nFor $n>k$, index the weight-$k$ computational basis by the $k$-element subsets $X_{n,k}$ of $\\{1,\\ldots,n\\}$. A gate on qubits $i,j$ induces a permutation matrix $S_{ij}$ on this basis by exchanging $i$ and $j$ in each subset. Its stochastic matrix is $P_{ij}=(I+S_{ij})/2$, the entrywise square of the RBS/FBS gate matrix at angle $\\pi/4$. If $P_{n,j}$ is the matrix of the $j$th gate, set $T_n=P_{n,J_n}\\cdots P_{n,1}$ so that the first listed gate acts first.\n\nShow that there exist $d>0$ and $b\\in\\mathbb N$ such that for every $n\\ge 2$ with $k<n$ the spectral gap satisfies\n$$\n\\Delta_n=1-|\\lambda_2(T_n)|\\ge \\frac{d}{n^b},\n$$\nwhere $|\\lambda_2(T_n)|$ is the second-largest eigenvalue modulus counted with algebraic multiplicity. Equivalently, for every such $n$, every $\\mu\\in\\mathbb C$ and every nonzero $v\\in\\mathbb C^{X_{n,k}}$ with $\\sum_{A\\in X_{n,k}}v_A=0$ and $T_n v=\\mu v$ satisfy $|\\mu|\\le 1-d/n^b$. The constants are uniform in $n$ for the fixed weight and pattern family.",
+          "title": "Monbroussou et al.’s Conjecture F1 on spectral gaps of connected RBS/FBS patterns at fixed Hamming weight",
+          "value": "The gap controls the convergence of the stochastic matrix powers used in the paper’s gradient-variance estimates. At fixed Hamming weight, an inverse-polynomial gap makes the repetition scale $\\Delta_n^{-1}\\binom{n}{k}n$ polynomial in the qubit count in the setting of Theorem F4."
+        },
+        "zh": {
+          "statement": "固定正汉明重量 $k$，使其独立于 $n$。对每个 $n\\ge 2$，令 $p_n$ 为 $n$ 个量子比特上的连通有序 RBS/FBS 门模式，长度为 $J_n$。假设存在 $c,a\\in\\mathbb N$，使得对所有 $n\\ge 2$ 都有 $J_n\\le c n^a$。\n\n对 $n>k$，用 $\\{1,\\ldots,n\\}$ 的所有 $k$ 元子集 $X_{n,k}$ 标记重量 $k$ 的计算基。作用于量子比特 $i,j$ 的门通过交换每个子集中的标签 $i,j$，在这组基上诱导置换矩阵 $S_{ij}$。该门的随机矩阵为 $P_{ij}=(I+S_{ij})/2$，即将角度为 $\\pi/4$ 的 RBS/FBS 门矩阵逐项平方。记第 $j$ 个门的矩阵为 $P_{n,j}$，令 $T_n=P_{n,J_n}\\cdots P_{n,1}$，使列表中的第一个门最先作用。\n\n证明存在 $d>0$ 和 $b\\in\\mathbb N$，使得对每个满足 $n\\ge 2$ 且 $k<n$ 的 $n$，谱隙满足\n$$\n\\Delta_n=1-|\\lambda_2(T_n)|\\ge \\frac{d}{n^b},\n$$\n其中 $|\\lambda_2(T_n)|$ 是按代数重数计的第二大特征值模。等价地，对每个这样的 $n$，所有 $\\mu\\in\\mathbb C$ 与满足 $\\sum_{A\\in X_{n,k}}v_A=0$ 和 $T_n v=\\mu v$ 的非零向量 $v\\in\\mathbb C^{X_{n,k}}$ 都满足 $|\\mu|\\le 1-d/n^b$。对于固定的重量与门模式族，这两个常数统一适用于所有上述 $n$。",
+          "title": "Monbroussou 等人的猜想 F1：固定汉明重量下连通 RBS/FBS 门模式的谱隙",
+          "value": "谱隙控制论文估计梯度方差时所用的随机矩阵幂的收敛速度。在定理 F4 的设定下，固定汉明重量时，逆多项式谱隙使重复次数尺度 $\\Delta_n^{-1}\\binom{n}{k}n$ 受量子比特数的多项式约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Léo Monbroussou",
+          "Eliott Z. Mamon",
+          "Jonas Landman",
+          "Alex B. Grilo",
+          "Romain Kukla",
+          "Elham Kashefi"
+        ],
+        "locator": "Appendix F.7, Conjecture F1 and Eq. (F.76), PDF and printed p. 42. Eq. (F.8) on p. 32 and Eq. (F.14) on p. 33 define the matrices. Definition F1 on p. 36 defines connected patterns.",
+        "path": "README.md",
+        "prior_credit": "Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi pose Conjecture F1 and present numerical evidence in Appendix F.9. TrureTuring contributors prove the uniform inverse-polynomial bound for the stated connected families at each fixed positive weight in the cited Lean declaration.",
+        "revision": "0943eb018fbc9b867bd18a3db2e054dbc2d6c579",
+        "sha256": "e8ac244901e6ef848ac64fddeaa66a8ef4c52f8af5367fb2d5e5b0e4cf0c26f2"
+      },
+      "state": "preparing",
+      "target_digest": "492d30e4ac1410cf57af758618b4aefd121b2c92069e338038e6fb4ed6ad66dd"
+    }
+  }
 }
