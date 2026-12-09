@@ -24,6 +24,30 @@
           "value": "谱隙控制论文估计梯度方差时所用的随机矩阵幂的收敛速度。在定理 F4 的设定下，固定汉明重量时，逆多项式谱隙使重复次数尺度 $\\Delta_n^{-1}\\binom{n}{k}n$ 受量子比特数的多项式约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-element weights k = 0 and k = n do not have a second eigenvalue. For all eligible finite n the gap is positive by Corollary F1. The empty gate list cannot meet connectivity for n ≥ 2.",
+        "correspondence": {
+          "conclusion": "Positive d and natural b are independent of n for each family and k, and bound the modulus of every sum-zero complex eigenpair by 1 − d/n^b, equivalent to the lower bound on the source gap.",
+          "correspondence": "The target uses the invariant direct sum of constants and sum-zero vectors. Double stochasticity preserves both and primitivity supplies a simple eigenvalue 1 and positive gap. Eventual asymptotic bounds extend to every eligible n by changing constants.",
+          "definitions": "The weight-sector basis of Eq. (2), squared single-gate matrices of Eq. (F.8), ordered product of Eq. (F.14) and graph of Definition F1 are all represented in Target.lean.",
+          "hypotheses": "Positive fixed natural k, distinct qubit endpoints, connected graphs for every n ≥ 2 and a uniform polynomial gate-count bound are exactly the premises for the source claim on nontrivial sectors.",
+          "reviewer": "site-review-iU5f3PLTYMXy4-FmGA5SOan7DlSY0e5USS0ydvwcoeo",
+          "scope": "The proposition registers the original Conjecture F1 in the nontrivial positive fixed-weight sectors. The later footnote about weight independence, the dynamical Lie algebra scaling and the F.10 approximate 2-design questions are separate research questions.",
+          "source_statement": "Conjecture F1 and Eq. (F.76), Appendix F.7, p. 42 of arXiv:2309.15547v4, ask for an inverse-polynomial spectral gap for connected polynomial-length RBS/FBS patterns at fixed Hamming weight."
+        },
+        "dependencies": "The source equivalence uses Eq. (2), Eq. (F.8), Eq. (F.14), Definition F1, Corollary F1 and Lemma F6. The fixed Lean result is at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "Natural n ≥ 2 and fixed natural 1 ≤ k < n describe the nontrivial sectors. Real entrywise stochastic matrices act after complexification on the finite-dimensional complex coordinate space.",
+        "evidence": {
+          "audit_sha256": "2d6ede5d63dd2c2aef570257c3e021fafab55c487d3b014c95f69c7175a9c3f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a1c08b3b05ea920b3f5e1c10e5f5fdb1b897e0725cf112461e0a18242eac245"
+        },
+        "nonvacuity": "The path on n qubits is a connected pattern of n − 1 gates for every n ≥ 2. Each eligible basis has at least two configurations, so its sum-zero block is nonzero and has complex eigenpairs.",
+        "preparer": "site-publication-0943eb018fbc9b867bd18a3db2e054dbc2d6c579",
+        "reviewer": "site-review-iU5f3PLTYMXy4-FmGA5SOan7DlSY0e5USS0ydvwcoeo",
+        "source_sha256": "e8ac244901e6ef848ac64fddeaa66a8ef4c52f8af5367fb2d5e5b0e4cf0c26f2",
+        "target_digest": "492d30e4ac1410cf57af758618b4aefd121b2c92069e338038e6fb4ed6ad66dd"
+      },
       "source": {
         "authors": [
           "Léo Monbroussou",
@@ -39,7 +63,7 @@
         "revision": "0943eb018fbc9b867bd18a3db2e054dbc2d6c579",
         "sha256": "e8ac244901e6ef848ac64fddeaa66a8ef4c52f8af5367fb2d5e5b0e4cf0c26f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "492d30e4ac1410cf57af758618b4aefd121b2c92069e338038e6fb4ed6ad66dd"
     }
   }
