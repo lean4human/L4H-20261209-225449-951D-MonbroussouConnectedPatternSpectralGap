@@ -4,7 +4,7 @@ open scoped BigOperators
 open Matrix Finset
 
 /-- The computational basis in the weight-k sector. -/
-abbrev MonbroussouSpectralGap.Choice (n k : ℕ) := ↥(Set.powersetCard k (Fin n))
+abbrev MonbroussouSpectralGap.Choice (n k : ℕ) := {s : Finset (Fin n) // s.card = k}
 
 /-- A gate exchanges its two qubits, including on the sectors it fixes. -/
 def MonbroussouSpectralGap.swapConfig {n k : ℕ} (a b : Fin n)

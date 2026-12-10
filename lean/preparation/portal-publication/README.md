@@ -27,3 +27,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     Fix $k\in\mathbb N$ with $k\ge 1$. For each $n\ge 2$, the ordered pattern $p_n$ contains $J_n$ RBS (reconfigurable beam splitter) or FBS (fermionic beam splitter) gates, each on two distinct qubits. Form a graph on all $n$ qubits by joining the two qubits of each gate. This graph is connected for every $n\ge 2$. Assume that there are $c,a\in\mathbb N$ with $J_n\le c n^a$ for every $n\ge 2$.
+
+## Source attribution
+
+Authors: Léo Monbroussou, Eliott Z. Mamon, Jonas Landman, Alex B. Grilo, Romain Kukla, Elham Kashefi
+
+Location: Appendix F.7, Conjecture F1 and Eq. (F.76), PDF and printed p. 42. Eq. (F.8) on p. 32 and Eq. (F.14) on p. 33 define the matrices. Definition F1 on p. 36 defines connected patterns.
+
+Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi pose Conjecture F1 and present numerical evidence in Appendix F.9. TrureTuring contributors prove the uniform inverse-polynomial bound for the stated connected families at each fixed positive weight in the cited Lean declaration.
+
+Previous manuscript commit: `0943eb018fbc9b867bd18a3db2e054dbc2d6c579`
+
+## 中文题面
+
+固定正汉明重量 $k$，使其独立于 $n$。对每个 $n\ge 2$，令 $p_n$ 为 $n$ 个量子比特上的连通有序 RBS/FBS 门模式，长度为 $J_n$。假设存在 $c,a\in\mathbb N$，使得对所有 $n\ge 2$ 都有 $J_n\le c n^a$。
+
+对 $n>k$，用 $\{1,\ldots,n\}$ 的所有 $k$ 元子集 $X_{n,k}$ 标记重量 $k$ 的计算基。作用于量子比特 $i,j$ 的门通过交换每个子集中的标签 $i,j$，在这组基上诱导置换矩阵 $S_{ij}$。该门的随机矩阵为 $P_{ij}=(I+S_{ij})/2$，即将角度为 $\pi/4$ 的 RBS/FBS 门矩阵逐项平方。记第 $j$ 个门的矩阵为 $P_{n,j}$，令 $T_n=P_{n,J_n}\cdots P_{n,1}$，使列表中的第一个门最先作用。
+
+证明存在 $d>0$ 和 $b\in\mathbb N$，使得对每个满足 $n\ge 2$ 且 $k<n$ 的 $n$，谱隙满足
+$$
+\Delta_n=1-|\lambda_2(T_n)|\ge \frac{d}{n^b},
+$$
+其中 $|\lambda_2(T_n)|$ 是按代数重数计的第二大特征值模。等价地，对每个这样的 $n$，所有 $\mu\in\mathbb C$ 与满足 $\sum_{A\in X_{n,k}}v_A=0$ 和 $T_n v=\mu v$ 的非零向量 $v\in\mathbb C^{X_{n,k}}$ 都满足 $|\mu|\le 1-d/n^b$。对于固定的重量与门模式族，这两个常数统一适用于所有上述 $n$。
