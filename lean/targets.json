@@ -36,11 +36,11 @@
         "locator": "Appendix F.7, Conjecture F1 and Eq. (F.76), PDF and printed p. 42. Eq. (F.8) on p. 32 and Eq. (F.14) on p. 33 define the matrices. Definition F1 on p. 36 defines connected patterns.",
         "path": "README.md",
         "prior_credit": "Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi pose Conjecture F1 and present numerical evidence in Appendix F.9. TrureTuring contributors prove the uniform inverse-polynomial bound for the stated connected families at each fixed positive weight in the cited Lean declaration.",
-        "revision": "0943eb018fbc9b867bd18a3db2e054dbc2d6c579",
-        "sha256": "e8ac244901e6ef848ac64fddeaa66a8ef4c52f8af5367fb2d5e5b0e4cf0c26f2"
+        "revision": "6b6aa8a1f6f548f75f9d1c8a95b0568d71c258c1",
+        "sha256": "147d6d35f5fc1079ca47f9a2e0efb6b56d3b4343335f0d51413f705a5eeb6053"
       },
       "state": "preparing",
-      "target_digest": "492d30e4ac1410cf57af758618b4aefd121b2c92069e338038e6fb4ed6ad66dd"
+      "target_digest": "62bbc2182e8fc8df7f3a802e94897baca5ab7e5a311e7016dc0a8b28e6bdf8bd"
     }
   }
 }
