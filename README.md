@@ -28,7 +28,7 @@ Location: Appendix F.7, Conjecture F1 and Eq. (F.76), PDF and printed p. 42. Eq.
 
 Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi pose Conjecture F1 and present numerical evidence in Appendix F.9. TrureTuring contributors prove the uniform inverse-polynomial bound for the stated connected families at each fixed positive weight in the cited Lean declaration.
 
-Previous manuscript commit: `0943eb018fbc9b867bd18a3db2e054dbc2d6c579`
+Previous manuscript commit: `6b6aa8a1f6f548f75f9d1c8a95b0568d71c258c1`
 
 ## 中文题面
 
@@ -41,6 +41,14 @@ $$
 \Delta_n=1-|\lambda_2(T_n)|\ge \frac{d}{n^b},
 $$
 其中 $|\lambda_2(T_n)|$ 是按代数重数计的第二大特征值模。等价地，对每个这样的 $n$，所有 $\mu\in\mathbb C$ 与满足 $\sum_{A\in X_{n,k}}v_A=0$ 和 $T_n v=\mu v$ 的非零向量 $v\in\mathbb C^{X_{n,k}}$ 都满足 $|\mu|\le 1-d/n^b$。对于固定的重量与门模式族，这两个常数统一适用于所有上述 $n$。
+
+## Mathematical value
+
+The spectral gap controls the convergence of the stochastic matrix powers used in the paper’s gradient variance estimates. At fixed Hamming weight in Theorem F4, the repetition scale is the product of the qubit count and the dimension of the fixed weight sector, divided by the spectral gap. An inverse polynomial lower bound on the gap makes this scale at most polynomial in the qubit count.
+
+## 中文价值说明
+
+谱隙控制论文估计梯度方差时所用的随机矩阵幂的收敛速度。定理 F4 在固定汉明重量下采用的重复次数尺度，是量子比特数与固定重量扇区维数的乘积除以谱隙。谱隙具有逆多项式下界时，这一尺度至多随量子比特数按多项式增长。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
