@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weight zero and full occupancy have a single basis vector and admit no second eigenvalue. A weight above the qubit count has an empty sector.",
+      "clause": "weight_sector",
+      "conclusion": "The indexing type enumerates each computational basis configuration exactly once.",
+      "definitions": "A binary string of weight k is identified with the finite subset of its occupied labels, whose cardinality equals k.",
+      "dependencies": "The coding follows Equation Two in Section Two point One and uses the Mathlib finite subset subtype.",
+      "hypotheses": "The source and target evaluate the gap for a positive weight strictly below the qubit count.",
+      "nonvacuity": "For positive weight below the qubit count one may exchange an occupied label with an unoccupied one, giving two distinct configurations.",
+      "quantifiers": "One positive natural weight is fixed before the family and the qubit count varies within the eligible sector.",
+      "scope_and_credit": "The sector is the computational basis of the original Monbroussou and coauthors conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both endpoints are occupied or both are unoccupied, the occupied subset is fixed.",
+      "clause": "gate_matrix",
+      "conclusion": "The half entries add to a diagonal one when the swap fixes a configuration. In the other cases the two entries are one half each.",
+      "definitions": "Swapping qubits permutes finite subsets. The matrix is the entrywise average of the identity and this permutation.",
+      "dependencies": "The gate definitions in Section Two point One and Equation F dot Eight fix the squared matrix. The fermionic signs disappear under squaring.",
+      "hypotheses": "Each gate joins distinct qubit labels. The squared entries refer to the angle used in Equation F dot Eight.",
+      "nonvacuity": "A gate on the two labels in the weight one sector of two qubits has a nontrivial swap.",
+      "quantifiers": "At each size, every gate acts by its two endpoints on every configuration of the fixed weight.",
+      "scope_and_credit": "The matrix follows the original paper and is shared by both beam splitter types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is the identity, while connectivity on at least two vertices requires at least one gate.",
+      "clause": "time_order",
+      "conclusion": "Multiplication in the displayed source order agrees with the Lean pattern matrix.",
+      "definitions": "The product of column-action matrices is taken after reversing the gate list so that the first gate is the rightmost factor.",
+      "dependencies": "The orientation is fixed by Equation F dot Fourteen, with the column-action convention set by Equation F dot Seven.",
+      "hypotheses": "A pattern is a finite ordered list and the same qubit pair can occur multiple times.",
+      "nonvacuity": "Ordered lists with multiple incident edges occur in connected path patterns and their gate matrices need not commute.",
+      "quantifiers": "For each family member, the gate indexed first in the list acts first on every column vector.",
+      "scope_and_credit": "This is the original pattern matrix for Conjecture F1, used for arbitrary gate order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes zero and one are outside the source family. A larger polynomial coefficient absorbs every finite exception to an eventual length bound.",
+      "clause": "connected_polynomial_family",
+      "conclusion": "The hypotheses characterize connected ordered patterns of polynomial length in the sense of the source.",
+      "definitions": "The graph uses all qubit labels. It makes one undirected adjacency from each pair of opposite arrows described in Definition F1.",
+      "dependencies": "Definition F1 and its preceding graph construction establish the connectivity convention. Conjecture F1 supplies the gate count condition.",
+      "hypotheses": "The endpoints of every gate are distinct, the graph is connected and the length of the list has a uniform polynomial bound.",
+      "nonvacuity": "The ordered list of consecutive pairs on the path of qubit labels provides a family with linear length and full connectivity.",
+      "quantifiers": "After fixing the weight and natural coefficients for a polynomial bound, the premise ranges over every family member of size at least two.",
+      "scope_and_credit": "Monbroussou and coauthors quantify over connected RBS and FBS patterns, including repetitions and arbitrary gate order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual lower bound becomes uniform after decreasing the positive coefficient over the finite remaining sizes, since each has a positive gap by primitivity.",
+      "clause": "uniform_gap",
+      "conclusion": "The resulting upper bound on eigenvalue moduli yields the lower bound for the gap appearing in Equation F dot Seventy-Six.",
+      "definitions": "The positive witness is real and the exponent is natural. The denominator is the qubit count raised to this exponent.",
+      "dependencies": "Corollary F1 supplies primitivity for the finite size exceptions. The complementary spectral characterization is checked in the next clause.",
+      "hypotheses": "The fixed weight is positive, the family is connected and polynomially bounded, and the evaluated size is at least two and larger than the weight.",
+      "nonvacuity": "Eligible sizes are unbounded for each fixed positive weight. In every eligible size the sector has a second eigenvalue over the complex numbers.",
+      "quantifiers": "The witnesses are chosen once for the fixed weight and family, before the universally quantified size, eigenvalue and eigenvector.",
+      "scope_and_credit": "The original paper asks for the inverse polynomial lower bound. Its conditional application in Theorem F4 is recorded as motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Primitivity makes the eigenvalue one algebraically simple. The argument uses the invariant direct sum for matrices that can be nonnormal or defective.",
+      "clause": "complex_spectral_characterization",
+      "conclusion": "The complementary invariant summand supplies the remaining eigenvalues with algebraic multiplicity, so its maximal eigenvalue modulus is the second largest modulus of the full matrix.",
+      "definitions": "Double stochasticity gives two invariant summands, the constant line and the subspace of vectors having zero coordinate sum.",
+      "dependencies": "The source defines the full spectral gap in Appendix F point Two and gives primitivity and double stochasticity in Corollary F1 and Lemma F6.",
+      "hypotheses": "The eigenvector is nonzero and satisfies the complexified column eigenvector equation. Primitivity applies in every nontrivial weight sector.",
+      "nonvacuity": "The complementary subspace has positive dimension, hence has an eigenvalue and a nonzero eigenvector over the complex numbers.",
+      "quantifiers": "At every eligible size the matrix inequality is required for every complex eigenvalue with a nonzero eigenvector of zero coordinate sum.",
+      "scope_and_credit": "The cited Trureturing result proves the positive direction of the entire frozen eigenpair formulation of the original conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab876793428e9ce573114182e5af4950626e9a4c98dc94e0f2006494bc57a9ae",
+  "repository": "lean4human/L4H-20261209-225449-951D-MonbroussouConnectedPatternSpectralGap",
+  "reviewer_operation": "site-review-E8f1l8CbednC0sklVHcufkCaw48rHfvDtGaK7ySkmYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the basis, single gate, order, connected polynomial length family, uniform bound, and equivalent complex eigenpair formulation of Conjecture F1. The manuscript gives both languages the same fixed weight, size range and inequality. The Lean statement uses the complement of constants, which is invariant by double stochasticity and carries all remaining eigenvalues by primitivity. The polynomial conventions preserve the source quantifiers and the strictly positive gap permits absorption of finite exceptional sizes. Numerical evidence and the conditional application in Theorem F4 explain the conjecture and supply no further obligations.",
+  "source_digest": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76",
+  "target_id": "proposition"
+}

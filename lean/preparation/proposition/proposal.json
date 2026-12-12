@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n>k$, index the weight-$k$ computational basis by the $k$-element subsets $X_{n,k}$ of $\\{1,\\ldots,n\\}$.",
+      "id": "weight_sector",
+      "lean_fragment": "abbrev MonbroussouSpectralGap.Choice (n k : ℕ) := {s : Finset (Fin n) // s.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A gate on qubits $i,j$ induces a permutation matrix $S_{ij}$ on this basis by exchanging $i$ and $j$ in each subset. Its stochastic matrix is $P_{ij}=(I+S_{ij})/2$, the entrywise square of the RBS/FBS gate matrix at angle $\\pi/4$.",
+      "id": "gate_matrix",
+      "lean_fragment": "def MonbroussouSpectralGap.swapConfig {n k : ℕ} (a b : Fin n)\n    (s : MonbroussouSpectralGap.Choice n k) : MonbroussouSpectralGap.Choice n k :=\n  Set.powersetCard.map k (Equiv.swap a b).toEmbedding s\n\n/-- Squared RBS/FBS entries at angle π/4; the FBS signs disappear on squaring. -/\nnoncomputable def MonbroussouSpectralGap.gateMatrix {n k : ℕ} (a b : Fin n) :\n    Matrix (MonbroussouSpectralGap.Choice n k) (MonbroussouSpectralGap.Choice n k) ℝ :=\n  fun s t => (if s = t then 1 / 2 else 0) +\n    (if s = MonbroussouSpectralGap.swapConfig a b t then 1 / 2 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $P_{n,j}$ is the matrix of the $j$th gate, set $T_n=P_{n,J_n}\\cdots P_{n,1}$ so that the first listed gate acts first.",
+      "id": "time_order",
+      "lean_fragment": "/-- The first gate in the list acts first on a column vector. -/\nnoncomputable def MonbroussouSpectralGap.patternMatrix {n k : ℕ} (pat : List (Fin n × Fin n)) :\n    Matrix (MonbroussouSpectralGap.Choice n k) (MonbroussouSpectralGap.Choice n k) ℝ :=\n  (pat.map fun e => MonbroussouSpectralGap.gateMatrix e.1 e.2).reverse.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $k\\in\\mathbb N$ with $k\\ge 1$. For each $n\\ge 2$, the ordered pattern $p_n$ contains $J_n$ RBS (reconfigurable beam splitter) or FBS (fermionic beam splitter) gates, each on two distinct qubits. Form a graph on all $n$ qubits by joining the two qubits of each gate. This graph is connected for every $n\\ge 2$. Assume that there are $c,a\\in\\mathbb N$ with $J_n\\le c n^a$ for every $n\\ge 2$.",
+      "id": "connected_polynomial_family",
+      "lean_fragment": "/-- The undirected qubit graph, with an edge in either orientation for each gate. -/\ndef MonbroussouSpectralGap.qubitGraph {n : ℕ} (pat : List (Fin n × Fin n)) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun x y => (x, y) ∈ pat)\n\n/-- The source's bidirectional strong connectivity, with distinct gate endpoints. -/\ndef MonbroussouSpectralGap.connectedPattern {n : ℕ} (pat : List (Fin n × Fin n)) : Prop :=\n  (∀ e ∈ pat, e.1 ≠ e.2) ∧ (MonbroussouSpectralGap.qubitGraph pat).Connected\n\n/-- Conjecture F1 on the nontrivial fixed-weight sectors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k c a : ℕ), 1 ≤ k → ∀ pat : (n : ℕ) → List (Fin n × Fin n),\n    (∀ n, 2 ≤ n →\n      MonbroussouSpectralGap.connectedPattern (pat n) ∧ (pat n).length ≤ c * n ^ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exist $d>0$ and $b\\in\\mathbb N$ such that for every $n\\ge 2$ with $k<n$ the spectral gap satisfies\n$$\n\\Delta_n=1-|\\lambda_2(T_n)|\\ge \\frac{d}{n^b},\n$$",
+      "id": "uniform_gap",
+      "lean_fragment": "  ∀ (k c a : ℕ), 1 ≤ k → ∀ pat : (n : ℕ) → List (Fin n × Fin n),\n    (∀ n, 2 ≤ n →\n      MonbroussouSpectralGap.connectedPattern (pat n) ∧ (pat n).length ≤ c * n ^ a) →\n    ∃ d : ℝ, 0 < d ∧ ∃ b : ℕ, ∀ n, k < n → 2 ≤ n →\n    ∀ (μ : ℂ) (v : MonbroussouSpectralGap.Choice n k → ℂ), v ≠ 0 → ∑ s, v s = 0 →\n      (MonbroussouSpectralGap.patternMatrix (pat n)).map (fun x : ℝ => (x : ℂ)) *ᵥ v = μ • v →\n      ‖μ‖ ≤ 1 - d / (n : ℝ) ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $|\\lambda_2(T_n)|$ is the second-largest eigenvalue modulus counted with algebraic multiplicity. Equivalently, for every such $n$, every $\\mu\\in\\mathbb C$ and every nonzero $v\\in\\mathbb C^{X_{n,k}}$ with $\\sum_{A\\in X_{n,k}}v_A=0$ and $T_n v=\\mu v$ satisfy $|\\mu|\\le 1-d/n^b$. The constants are uniform in $n$ for the fixed weight and pattern family.",
+      "id": "complex_spectral_characterization",
+      "lean_fragment": "    ∃ d : ℝ, 0 < d ∧ ∃ b : ℕ, ∀ n, k < n → 2 ≤ n →\n    ∀ (μ : ℂ) (v : MonbroussouSpectralGap.Choice n k → ℂ), v ≠ 0 → ∑ s, v s = 0 →\n      (MonbroussouSpectralGap.patternMatrix (pat n)).map (fun x : ℝ => (x : ℂ)) *ᵥ v = μ • v →\n      ‖μ‖ ≤ 1 - d / (n : ℝ) ^ b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74af3c523139a2434341981fb8c6023dff1414e1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition describes the ordered products on fixed weight sectors and asks for a uniform inverse polynomial spectral gap for each connected family of polynomial length. It uses the equivalent eigenvalue bound on the invariant space of vectors with zero coordinate sum.",
+      "credit": "Léo Monbroussou, Eliott Z. Mamon, Jonas Landman, Alex B. Grilo, Romain Kukla and Elham Kashefi pose the conjecture and supply numerical evidence in the original article. Trureturing contributors give the cited complete Lean proof of the eigenpair formulation.",
+      "motivation": "The gap controls convergence of the stochastic matrix powers used to estimate gradient variances. In Theorem F4 the relevant repetition scale is the number of qubits times the dimension of the fixed weight sector divided by the gap. An inverse polynomial lower bound makes this scale at most polynomial in the number of qubits for each fixed weight.",
+      "statement": "Fix a positive Hamming weight $k$ independently of $n$. For each $n\\ge 2$, let $p_n$ be a connected ordered RBS/FBS gate pattern on $n$ qubits of length $J_n$. Assume that $J_n\\le c n^a$ for all $n\\ge 2$ for some $c,a\\in\\mathbb N$.\n\nFor $n>k$, index the weight-$k$ computational basis by the $k$-element subsets $X_{n,k}$ of $\\{1,\\ldots,n\\}$. A gate on qubits $i,j$ induces a permutation matrix $S_{ij}$ on this basis by exchanging $i$ and $j$ in each subset. Its stochastic matrix is $P_{ij}=(I+S_{ij})/2$, the entrywise square of the RBS/FBS gate matrix at angle $\\pi/4$. If $P_{n,j}$ is the matrix of the $j$th gate, set $T_n=P_{n,J_n}\\cdots P_{n,1}$ so that the first listed gate acts first.\n\nShow that there exist $d>0$ and $b\\in\\mathbb N$ such that for every $n\\ge 2$ with $k<n$ the spectral gap satisfies\n$$\n\\Delta_n=1-|\\lambda_2(T_n)|\\ge \\frac{d}{n^b},\n$$\nwhere $|\\lambda_2(T_n)|$ is the second-largest eigenvalue modulus counted with algebraic multiplicity. Equivalently, for every such $n$, every $\\mu\\in\\mathbb C$ and every nonzero $v\\in\\mathbb C^{X_{n,k}}$ with $\\sum_{A\\in X_{n,k}}v_A=0$ and $T_n v=\\mu v$ satisfy $|\\mu|\\le 1-d/n^b$. The constants are uniform in $n$ for the fixed weight and pattern family.",
+      "title": "Monbroussou et al.’s Conjecture F1 on spectral gaps of connected RBS/FBS patterns at fixed Hamming weight"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画固定重量扇区上的有序矩阵乘积，要求每个多项式长度的连通门模式族都具有统一的逆多项式谱隙下界。所用的等价形式约束零坐标和不变子空间上的特征值模。",
+      "credit": "Léo Monbroussou、Eliott Z. Mamon、Jonas Landman、Alex B. Grilo、Romain Kukla 和 Elham Kashefi 在原论文中提出猜想并给出数值证据。引文中的完整 Lean 特征对形式证明由 Trureturing 贡献者给出。",
+      "motivation": "谱隙控制梯度方差估计中随机矩阵幂的收敛速度。原论文定理 F4 的重复次数尺度等于量子比特数乘以固定重量扇区的维数，再除以谱隙。固定重量后，谱隙的逆多项式下界使这一尺度至多随量子比特数按多项式增长。",
+      "statement": "固定正汉明重量 $k$，使其独立于 $n$。对每个 $n\\ge 2$，令 $p_n$ 为 $n$ 个量子比特上的连通有序 RBS/FBS 门模式，长度为 $J_n$。假设存在 $c,a\\in\\mathbb N$，使得对所有 $n\\ge 2$ 都有 $J_n\\le c n^a$。\n\n对 $n>k$，用 $\\{1,\\ldots,n\\}$ 的所有 $k$ 元子集 $X_{n,k}$ 标记重量 $k$ 的计算基。作用于量子比特 $i,j$ 的门通过交换每个子集中的标签 $i,j$，在这组基上诱导置换矩阵 $S_{ij}$。该门的随机矩阵为 $P_{ij}=(I+S_{ij})/2$，即将角度为 $\\pi/4$ 的 RBS/FBS 门矩阵逐项平方。记第 $j$ 个门的矩阵为 $P_{n,j}$，令 $T_n=P_{n,J_n}\\cdots P_{n,1}$，使列表中的第一个门最先作用。\n\n证明存在 $d>0$ 和 $b\\in\\mathbb N$，使得对每个满足 $n\\ge 2$ 且 $k<n$ 的 $n$，谱隙满足\n$$\n\\Delta_n=1-|\\lambda_2(T_n)|\\ge \\frac{d}{n^b},\n$$\n其中 $|\\lambda_2(T_n)|$ 是按代数重数计的第二大特征值模。等价地，对每个这样的 $n$，所有 $\\mu\\in\\mathbb C$ 与满足 $\\sum_{A\\in X_{n,k}}v_A=0$ 和 $T_n v=\\mu v$ 的非零向量 $v\\in\\mathbb C^{X_{n,k}}$ 都满足 $|\\mu|\\le 1-d/n^b$。对于固定的重量与门模式族，这两个常数统一适用于所有上述 $n$。",
+      "title": "Monbroussou 等人的猜想 F1：固定汉明重量下连通 RBS/FBS 门模式的谱隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225449-951D-MonbroussouConnectedPatternSpectralGap",
+  "review_scope": {
+    "boundary_cases": "The source family begins at two qubits. Weight zero and full occupancy give singleton sectors and weights larger than the size give no basis. Finite exceptional sizes in asymptotic estimates can be included by adjusting constants.",
+    "correspondence": {
+      "conclusion": "The target asks for a positive coefficient and natural exponent uniform in the eligible sizes, bounding every nonconstant eigenvalue modulus away from one at the inverse polynomial scale.",
+      "correspondence": "Each factor fixes constants and preserves the coordinate sum. The invariant direct sum and the simplicity of the eigenvalue one identify the sum zero block with the remaining spectrum.",
+      "definitions": "The target uses occupied qubit subsets, the average of identity and the gate transposition, the matrix product in time order and the graph on all qubit labels.",
+      "hypotheses": "The weight is fixed and positive. Every pattern on at least two qubits uses distinct endpoints, has connected interaction graph and obeys a gate count bound with one coefficient and exponent.",
+      "reviewer": "site-review-E8f1l8CbednC0sklVHcufkCaw48rHfvDtGaK7ySkmYU",
+      "scope": "The target represents the full nontrivial fixed weight scope of Conjecture F1. The spectral comparison between weights and the unitary design questions have separate source locations.",
+      "source_statement": "Appendix F, subsection Seven, Conjecture F1 asks for an inverse polynomial spectral gap for connected beam splitter patterns of polynomial gate count at each fixed weight."
+    },
+    "dependencies": "Use the fixed weight basis and gates in Section Two point One, the gap definition in Appendix F point Two, the matrix equations in Appendix F point Three and the connectivity and primitivity facts in Appendix F point Five.",
+    "domains": "The qubits form a finite indexed set. The configurations are finite subsets of a prescribed positive size. The matrix is real and its eigenpairs are complex.",
+    "nonvacuity": "Connected path families have linear length, and for any fixed positive weight all sufficiently large sizes have at least two configurations and a complex eigenvalue on the sum zero subspace.",
+    "preparer": "site-publication-74af3c523139a2434341981fb8c6023dff1414e1",
+    "reviewer": "site-review-E8f1l8CbednC0sklVHcufkCaw48rHfvDtGaK7ySkmYU",
+    "source_sha256": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76",
+    "target_digest": "62bbc2182e8fc8df7f3a802e94897baca5ab7e5a311e7016dc0a8b28e6bdf8bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Léo Monbroussou",
+      "Eliott Z. Mamon",
+      "Jonas Landman",
+      "Alex B. Grilo",
+      "Romain Kukla",
+      "Elham Kashefi"
+    ],
+    "locator": "Appendix F.7, Conjecture F1 and Eq. (F.76), PDF and printed p. 42. Eq. (F.8) on p. 32 and Eq. (F.14) on p. 33 define the matrices. Definition F1 on p. 36 defines connected patterns.",
+    "path": "README.md",
+    "prior_credit": "Monbroussou, Mamon, Landman, Grilo, Kukla and Kashefi pose Conjecture F1 and present numerical evidence in Appendix F.9. TrureTuring contributors prove the uniform inverse-polynomial bound for the stated connected families at each fixed positive weight in the cited Lean declaration.",
+    "revision": "74af3c523139a2434341981fb8c6023dff1414e1",
+    "sha256": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76"
+  },
+  "source_digest": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76",
+  "sources": {
+    "README.md": {
+      "sha256": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix Finset\n\n/-- The computational basis in the weight-k sector. -/\nabbrev MonbroussouSpectralGap.Choice (n k : ℕ) := {s : Finset (Fin n) // s.card = k}\n\n/-- A gate exchanges its two qubits, including on the sectors it fixes. -/\ndef MonbroussouSpectralGap.swapConfig {n k : ℕ} (a b : Fin n)\n    (s : MonbroussouSpectralGap.Choice n k) : MonbroussouSpectralGap.Choice n k :=\n  Set.powersetCard.map k (Equiv.swap a b).toEmbedding s\n\n/-- Squared RBS/FBS entries at angle π/4; the FBS signs disappear on squaring. -/\nnoncomputable def MonbroussouSpectralGap.gateMatrix {n k : ℕ} (a b : Fin n) :\n    Matrix (MonbroussouSpectralGap.Choice n k) (MonbroussouSpectralGap.Choice n k) ℝ :=\n  fun s t => (if s = t then 1 / 2 else 0) +\n    (if s = MonbroussouSpectralGap.swapConfig a b t then 1 / 2 else 0)\n\n/-- The first gate in the list acts first on a column vector. -/\nnoncomputable def MonbroussouSpectralGap.patternMatrix {n k : ℕ} (pat : List (Fin n × Fin n)) :\n    Matrix (MonbroussouSpectralGap.Choice n k) (MonbroussouSpectralGap.Choice n k) ℝ :=\n  (pat.map fun e => MonbroussouSpectralGap.gateMatrix e.1 e.2).reverse.prod\n\n/-- The undirected qubit graph, with an edge in either orientation for each gate. -/\ndef MonbroussouSpectralGap.qubitGraph {n : ℕ} (pat : List (Fin n × Fin n)) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun x y => (x, y) ∈ pat)\n\n/-- The source's bidirectional strong connectivity, with distinct gate endpoints. -/\ndef MonbroussouSpectralGap.connectedPattern {n : ℕ} (pat : List (Fin n × Fin n)) : Prop :=\n  (∀ e ∈ pat, e.1 ≠ e.2) ∧ (MonbroussouSpectralGap.qubitGraph pat).Connected\n\n/-- Conjecture F1 on the nontrivial fixed-weight sectors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k c a : ℕ), 1 ≤ k → ∀ pat : (n : ℕ) → List (Fin n × Fin n),\n    (∀ n, 2 ≤ n →\n      MonbroussouSpectralGap.connectedPattern (pat n) ∧ (pat n).length ≤ c * n ^ a) →\n    ∃ d : ℝ, 0 < d ∧ ∃ b : ℕ, ∀ n, k < n → 2 ≤ n →\n    ∀ (μ : ℂ) (v : MonbroussouSpectralGap.Choice n k → ℂ), v ≠ 0 → ∑ s, v s = 0 →\n      (MonbroussouSpectralGap.patternMatrix (pat n)).map (fun x : ℝ => (x : ℂ)) *ᵥ v = μ • v →\n      ‖μ‖ ≤ 1 - d / (n : ℝ) ^ b\n",
+    "state": "preparing",
+    "target_digest": "62bbc2182e8fc8df7f3a802e94897baca5ab7e5a311e7016dc0a8b28e6bdf8bd"
+  },
+  "target_id": "proposition"
+}
