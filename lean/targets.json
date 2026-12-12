@@ -24,6 +24,30 @@
           "value": "谱隙控制论文估计梯度方差时所用的随机矩阵幂的收敛速度。定理 F4 在固定汉明重量下采用的重复次数尺度，是量子比特数与固定重量扇区维数的乘积除以谱隙。谱隙具有逆多项式下界时，这一尺度至多随量子比特数按多项式增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The source family begins at two qubits. Weight zero and full occupancy give singleton sectors and weights larger than the size give no basis. Finite exceptional sizes in asymptotic estimates can be included by adjusting constants.",
+        "correspondence": {
+          "conclusion": "The target asks for a positive coefficient and natural exponent uniform in the eligible sizes, bounding every nonconstant eigenvalue modulus away from one at the inverse polynomial scale.",
+          "correspondence": "Each factor fixes constants and preserves the coordinate sum. The invariant direct sum and the simplicity of the eigenvalue one identify the sum zero block with the remaining spectrum.",
+          "definitions": "The target uses occupied qubit subsets, the average of identity and the gate transposition, the matrix product in time order and the graph on all qubit labels.",
+          "hypotheses": "The weight is fixed and positive. Every pattern on at least two qubits uses distinct endpoints, has connected interaction graph and obeys a gate count bound with one coefficient and exponent.",
+          "reviewer": "site-review-E8f1l8CbednC0sklVHcufkCaw48rHfvDtGaK7ySkmYU",
+          "scope": "The target represents the full nontrivial fixed weight scope of Conjecture F1. The spectral comparison between weights and the unitary design questions have separate source locations.",
+          "source_statement": "Appendix F, subsection Seven, Conjecture F1 asks for an inverse polynomial spectral gap for connected beam splitter patterns of polynomial gate count at each fixed weight."
+        },
+        "dependencies": "Use the fixed weight basis and gates in Section Two point One, the gap definition in Appendix F point Two, the matrix equations in Appendix F point Three and the connectivity and primitivity facts in Appendix F point Five.",
+        "domains": "The qubits form a finite indexed set. The configurations are finite subsets of a prescribed positive size. The matrix is real and its eigenpairs are complex.",
+        "evidence": {
+          "audit_sha256": "6bb1af8b7fd50877185ffc5dc986308f29e8592d702e04e0468d8ea39cf67561",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ab876793428e9ce573114182e5af4950626e9a4c98dc94e0f2006494bc57a9ae"
+        },
+        "nonvacuity": "Connected path families have linear length, and for any fixed positive weight all sufficiently large sizes have at least two configurations and a complex eigenvalue on the sum zero subspace.",
+        "preparer": "site-publication-74af3c523139a2434341981fb8c6023dff1414e1",
+        "reviewer": "site-review-E8f1l8CbednC0sklVHcufkCaw48rHfvDtGaK7ySkmYU",
+        "source_sha256": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76",
+        "target_digest": "62bbc2182e8fc8df7f3a802e94897baca5ab7e5a311e7016dc0a8b28e6bdf8bd"
+      },
       "source": {
         "authors": [
           "Léo Monbroussou",
@@ -39,7 +63,7 @@
         "revision": "74af3c523139a2434341981fb8c6023dff1414e1",
         "sha256": "8198d0b3746f2a99986ad8caac525ddcd078b123478834ea6576c008ebbfba76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62bbc2182e8fc8df7f3a802e94897baca5ab7e5a311e7016dc0a8b28e6bdf8bd"
     }
   }
